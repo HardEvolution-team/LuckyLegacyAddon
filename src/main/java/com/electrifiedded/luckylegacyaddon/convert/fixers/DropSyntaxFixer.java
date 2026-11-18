@@ -17,8 +17,9 @@ public class DropSyntaxFixer implements Fixer {
             try {
                 String t = addon.text(f);
                 if (t == null) continue;
+                t = com.electrifiedded.luckylegacyaddon.convert.fixers.value.LegacyValueRules.preSyntax(t);
                 DropFileRepairer.Output out = DropFileRepairer.repair(t);
-                if (!out.changed || out.text.equals(t)) continue;
+                if (!out.changed || out.text.equals(t)) { if (!t.equals(addon.text(f))) addon.putText(f, t); continue; }
                 addon.putText(f, out.text);
                 List<String> parts = new ArrayList<>();
                 out.counts.forEach((k, v) -> parts.add(v + "x " + k));

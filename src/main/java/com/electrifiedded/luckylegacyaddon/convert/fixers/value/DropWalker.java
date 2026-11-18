@@ -63,6 +63,7 @@ public final class DropWalker {
 
     public String processLine(String line, int level) {
         try {
+            if (level == 0) line = LegacyValueRules.apply(line, st);
             line = removeUnmatchedClosers(line);
             java.util.regex.Matcher lm = LUCK_TAIL.matcher(line);
             int at = Scan.firstTopLevel(line, '@');

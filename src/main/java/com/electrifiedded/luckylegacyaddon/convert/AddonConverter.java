@@ -47,6 +47,9 @@ public class AddonConverter {
             log("skip (unsupported format): " + f.getName());
             return;
         }
+        // Claim the original first: even when every root is skipped as a duplicate, Lucky must not load it
+        // from disk (it would register the same block id twice -> registry sync crash).
+        NativeAddons.claim(f);
         convertVirtual(VirtualAddon.load(f), f, seenHashes, f.getName());
     }
 

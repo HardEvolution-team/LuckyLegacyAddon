@@ -45,6 +45,9 @@ public final class NativeAddons {
         return true;
     }
 
+    /** Marks an original add-on file as handled here, so Lucky's own on-disk loader for it is dropped. */
+    static synchronized void claim(File origin) { ORIGINS.add(norm(origin)); }
+
     private static String norm(File f) {
         return f.toPath().toAbsolutePath().normalize().toString().toLowerCase(java.util.Locale.ROOT);
     }
