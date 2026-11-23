@@ -91,6 +91,8 @@ public final class LegacyPotions {
         ev.getRegistry().register(customPotion);
     }
 
+    private static final java.util.Set<EntityLivingBase> TOUCHED = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+
     private static boolean has(EntityLivingBase e, String n) {
         Potion p = ALL.get(n);
         return p != null && e.isPotionActive(p);
@@ -152,13 +154,17 @@ public final class LegacyPotions {
         if (ALL.isEmpty()) return;
         EntityLivingBase e = ev.getEntityLiving();
         if (e.world.isRemote) return;
+        // fast path: nothing active and never modified by us -> nothing to apply or undo
+        boolean noFx = e.getActivePotionEffects().isEmpty();
+        if (noFx && !TOUCHED.contains(e) && !e.getEntityData().getBoolean("llaStep")) return;
+        if (noFx) TOUCHED.remove(e); else TOUCHED.add(e);
         mod(e, EntityPlayer.REACH_DISTANCE, REACH, 2.0, 0, has(e, "reach"));
         mod(e, SharedMonsterAttributes.MOVEMENT_SPEED, WEIGHT, -0.3, 2, has(e, "weight"));
         mod(e, SharedMonsterAttributes.KNOCKBACK_RESISTANCE, SOLID, 1.0, 0, has(e, "solidcore") || has(e, "soildcore"));
         mod(e, SharedMonsterAttributes.LUCK, LUCK, 2.0, 0, has(e, "bless"));
         boolean step = has(e, "stepup");
         if (step) e.stepHeight = 1.0f; else if (e.stepHeight == 1.0f && e.getEntityData().getBoolean("llaStep")) e.stepHeight = 0.6f;
-        e.getEntityData().setBoolean("llaStep", step);
+        if (step || e.getEntityData().getBoolean("llaStep")) e.getEntityData().setBoolean("llaStep", step);
         if (e instanceof EntityPlayer) {
             EntityPlayer pl = (EntityPlayer) e;
             boolean fly = has(e, "flight");

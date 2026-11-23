@@ -1,0 +1,11 @@
+project_id = 1801007
+jar = "build/libs/luckylegacyaddon-1.1.1.jar"
+changelog = "CHANGELOG.md"
+changelog_type = "markdown"
+changelog_latest_only = true
+release_type = "release"
+game_versions = ["1.12.2", "Forge", "Client", "Server", "Java 21", "Java 25"]
+display_name = "Lucky Legacy Addon 1.1.1"
+
+[dependencies]
+archaiclib = "required"
