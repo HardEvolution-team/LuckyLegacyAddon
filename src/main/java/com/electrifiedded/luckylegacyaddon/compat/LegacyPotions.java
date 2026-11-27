@@ -43,7 +43,7 @@ public final class LegacyPotions {
     private static final UUID WEIGHT = UUID.fromString("9a1f3b0e-4b8e-4d1a-a3f4-6c0b1d2e7a04");
     private static final UUID SOLID = UUID.fromString("9a1f3b0e-4b8e-4d1a-a3f4-6c0b1d2e7a05");
     private static final Set<UUID> FLYING = new HashSet<>();
-    private static final Random RNG = new Random();
+    private static final Random RNG = new com.electrifiedded.archaiclib.util.FastRandom();
 
     private LegacyPotions() {}
 

@@ -12,7 +12,7 @@ import java.util.Random;
 public final class LppEffects {
     private LppEffects() {}
 
-    private static final Random RAND = new Random();
+    private static final Random RAND = new com.electrifiedded.archaiclib.util.FastRandom();
 
     public static final class PotionSpec {
         public final Potion potion;
